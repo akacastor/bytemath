@@ -112,7 +112,7 @@ int main(int argc, char **argv)
     if( argc < 2 )
     {
         printf("usage: %s <hex_bytes> <operator> <hex_bytes>\n", argv[0]);
-        printf("operators: ^ (XOR)\n");
+        printf("operators: XOR ^ (note: must use \"xor\" or \"^^\" in Windows)\n");
         printf("second pattern of hex bytes will be repeated to match length of first pattern.\n");
 
         goto cleanup_and_exit;
@@ -132,7 +132,7 @@ int main(int argc, char **argv)
         tok = argv[i];
         for( tokidx = 0; tokidx<strlen(tok); tokidx++ )
         {
-            if( tok[tokidx] == '^' )
+            if( tok[tokidx] == '^' || (tokidx > 1 && tolower(tok[tokidx-2])=='x' && tolower(tok[tokidx-1])=='o' && tolower(tok[tokidx])=='r' ) )
             {
                 num_ops++;
                 op = (enum operator *)realloc(op, num_ops * sizeof(enum operator));
